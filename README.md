@@ -27,3 +27,21 @@ O arquivo é idêntico ao original: confira pelo SHA-256 acima.
   [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0).
 
 O arquivo é idêntico ao original: confira pelo SHA-256 acima.
+
+## Seleção do objeto (release `selecao-v1`)
+
+- **Arquivos:**
+  - `selecao-foto.onnx` (134.429.092 bytes), SHA-256 `276054aed484eca872f3a6c7b705abf554033de6d5d3e13c1b3b8f84e1866584`
+  - `selecao-objeto.onnx` (21.162.352 bytes), SHA-256 `63584aef6183aa030df71fcef826fab3a55ab32853c3c075cf3d7cda6d6ca106`
+- **Origem:** SAM 2.1 Hiera Tiny convertido para ONNX por onnx-community, revisão
+  `b9034919d2d898944252ac8984061e0efa48ed21` de <https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX>
+  (`onnx/vision_encoder.onnx` e `onnx/prompt_encoder_mask_decoder.onnx`).
+- **Autor do modelo:** Nikhila Ravi et al. (Meta AI), "SAM 2: Segment Anything in Images and Videos" (2024).
+  Repositório: <https://github.com/facebookresearch/sam2>
+- **Licença:** Apache License 2.0, a do repositório original e a da conversão. O texto está em
+  [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0).
+
+Única mudança: a conversão original guarda os pesos num arquivo à parte (`.onnx_data`); aqui cada parte foi
+regravada num arquivo só (`onnx.save_model(..., save_as_external_data=False)`), com os mesmos pesos e o
+mesmo grafo. `selecao-foto.onnx` vem de `vision_encoder.onnx`; `selecao-objeto.onnx`, de
+`prompt_encoder_mask_decoder.onnx`.
